@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=600, height=600, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <title>The Revue Program</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="favicon.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <main class="program" aria-label="The Revue show order">
+        <section class="topbar" aria-label="Program status">
+          <div>
+            <div class="kicker">12PM</div>
+            <div class="brand">THE REVUE</div>
+          </div>
+          <div class="page-chip" id="page-count">1 / 31</div>
+        </section>
+
+        <section class="progress" aria-label="Show progress">
+          <div class="progress-bar" id="progress-bar"></div>
+        </section>
+
+        <section class="act-hero" aria-labelledby="act-title">
+          <div class="section-row">
+            <span class="section-chip" id="section-label">ACT ONE</span>
+            <span class="next-up">NEXT UP</span>
+          </div>
+          <div class="act-main">
+            <div class="act-number" id="act-number">1</div>
+            <h1 id="act-title">Revue Opening Number</h1>
+          </div>
+        </section>
+
+        <section class="details" aria-label="Act details">
+          <div class="detail-block">
+            <div class="detail-label">CLASS</div>
+            <div class="detail-value" id="class-value">Full Cast</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">TEACHER</div>
+            <div class="detail-value" id="teacher-value">Beau Fournier</div>
+          </div>
+        </section>
+
+        <section class="next-strip" aria-label="Next item">
+          <div class="detail-label">AFTER THIS</div>
+          <div class="next-value" id="after-value">#2 30 for 30</div>
+        </section>
+
+        <nav class="controls" aria-label="Controls">
+          <button class="focusable control" type="button" data-action="previous">
+            <span>PREV</span>
+          </button>
+          <button class="focusable control" type="button" data-action="next" data-preferred-focus>
+            <span>NEXT</span>
+          </button>
+          <button class="focusable control" type="button" data-action="act-one">
+            <span>ACT 1</span>
+          </button>
+          <button class="focusable control" type="button" data-action="act-two">
+            <span>ACT 2</span>
+          </button>
+        </nav>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

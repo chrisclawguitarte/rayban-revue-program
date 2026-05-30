@@ -1,0 +1,18 @@
+{
+  "name": "rayban-revue-program",
+  "version": "1.0.0",
+  "description": "A show-order app for The Revue program on Meta Ray-Ban Display glasses.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "check": "node scripts/check.js",
+    "favicon": "node scripts/make-favicon.js"
+  },
+  "keywords": [
+    "meta-ray-ban-display",
+    "show-order",
+    "github-pages"
+  ],
+  "author": "Chris Guitarte",
+  "license": "UNLICENSED"
+}
