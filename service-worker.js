@@ -1,4 +1,4 @@
-var CACHE_NAME = "rayban-revue-program-v1";
+var CACHE_NAME = "rayban-revue-program-v2";
 var STATIC_ASSETS = [
   "./",
   "./index.html",

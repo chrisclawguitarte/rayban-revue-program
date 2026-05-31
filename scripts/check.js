@@ -32,6 +32,7 @@ function createElement(id) {
     textContent: "",
     innerHTML: "",
     children: [],
+    style: {},
     setAttribute: function () {},
     appendChild: function (child) {
       this.children.push(child);
@@ -54,6 +55,7 @@ var serviceWorker = read("service-worker.js");
 var manifest = JSON.parse(read("manifest.webmanifest"));
 var pkg = JSON.parse(read("package.json"));
 var ids = [
+  "show-time",
   "page-count",
   "progress-bar",
   "section-label",
@@ -71,8 +73,8 @@ ids.forEach(function (id) {
 var controls = [
   { getAttribute: function () { return "previous"; }, classList: { toggle: function () {} }, focus: function () {}, click: function () {} },
   { getAttribute: function () { return "next"; }, classList: { toggle: function () {} }, focus: function () {}, click: function () {} },
-  { getAttribute: function () { return "act-one"; }, classList: { toggle: function () {} }, focus: function () {}, click: function () {} },
-  { getAttribute: function () { return "act-two"; }, classList: { toggle: function () {} }, focus: function () {}, click: function () {} }
+  { getAttribute: function () { return "show-12pm"; }, classList: { toggle: function () {} }, focus: function () {}, click: function () {} },
+  { getAttribute: function () { return "show-5pm"; }, classList: { toggle: function () {} }, focus: function () {}, click: function () {} }
 ];
 
 var context = {
@@ -120,6 +122,8 @@ assert(html.indexOf('rel="icon" href="favicon.png"') !== -1, "favicon is linked"
 assert(html.indexOf('id="act-title"') !== -1, "act title is present");
 assert(html.indexOf('id="class-value"') !== -1, "class field is present");
 assert(html.indexOf('id="teacher-value"') !== -1, "teacher field is present");
+assert(html.indexOf('data-action="show-12pm"') !== -1, "12PM show switch is present");
+assert(html.indexOf('data-action="show-5pm"') !== -1, "5PM show switch is present");
 assert(html.indexOf('class="focusable control"') !== -1, "focusable controls are present");
 assert(html.indexOf('target="_blank"') === -1 && html.indexOf('target="_top"') === -1, "app UI does not use external navigation targets");
 
@@ -137,17 +141,22 @@ assert(js.indexOf("window.open") === -1, "app does not use popup navigation");
 assert(js.indexOf("window.top.location") === -1, "app does not attempt blocked top-level navigation");
 assert(js.indexOf("Dancers:") === -1 && js.indexOf("Dancer:") === -1, "performer list labels are omitted");
 assert(!/client_secret|refresh_token|password\s*=|AIza[0-9A-Za-z_-]{20,}/.test(js), "app JS contains no secrets or API keys");
-assert(data && data.acts === 31, "program has 31 acts");
-assert(data && data.getAct(14).title === "Dynamite", "act 14 can render");
-assert(data && data.getAct(14).className.indexOf("K-Pop") !== -1, "act 14 class is present");
-assert(data && data.getAct(31).title === "Instructor Dance/Finale", "finale can render");
+assert(data && data.shows === 2, "program has two shows");
+assert(data && data.totalActs === 64, "program has 64 total acts");
+assert(data && data.getShow("12pm").acts.length === 31, "12PM program has 31 acts");
+assert(data && data.getShow("5pm").acts.length === 33, "5PM program has 33 acts");
+assert(data && data.getAct("12pm", 14).title === "Dynamite", "12PM act 14 can render");
+assert(data && data.getAct("12pm", 14).className.indexOf("K-Pop") !== -1, "12PM act 14 class is present");
+assert(data && data.getAct("5pm", 2).title === "Treasure", "5PM act 2 can render");
+assert(data && data.getAct("5pm", 2).className.indexOf("Intro to Hip Hop") !== -1, "5PM act 2 class is present");
+assert(data && data.getAct("5pm", 33).teacher === "Beau Fournier & EDS Instructors", "5PM finale teacher is concise");
 
 assert(manifest.name === "The Revue Program", "manifest name matches app");
 assert(manifest.icons && manifest.icons[0] && manifest.icons[0].src === "favicon.png", "manifest references favicon.png");
 assert(manifest.background_color === "#000000", "manifest background is black");
 assert(manifest.display === "standalone", "manifest uses standalone display");
 
-assert(serviceWorker.indexOf("rayban-revue-program-v1") !== -1, "service worker cache name is current");
+assert(serviceWorker.indexOf("rayban-revue-program-v2") !== -1, "service worker cache name is current");
 ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./favicon.png"].forEach(function (asset) {
   assert(serviceWorker.indexOf(asset) !== -1, "service worker caches " + asset);
 });
@@ -171,6 +180,7 @@ if (failures.length) {
 }
 
 console.log("All checks passed.");
-console.log("acts: " + data.acts);
+console.log("shows: " + data.shows);
+console.log("total acts: " + data.totalActs);
 console.log("app.js gzip bytes: " + gzipped.length);
 console.log("favicon: " + size.width + "x" + size.height + " PNG");
